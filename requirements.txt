@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+psycopg[binary,pool]>=3.1
+pgvector>=0.2.5
+numpy>=1.26
+pydantic>=2.6
+anthropic>=0.40
+httpx>=0.27
+fastembed>=0.3
+# optional: pip install openai   (if EMBEDDING_BACKEND=openai)

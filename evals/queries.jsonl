@@ -1,0 +1,20 @@
+{"query": "remote backend roles in Bangalore, Python, 0-1 years, no unpaid stuff", "filters": {"location": "Bangalore", "remote": true, "seniority": "junior", "skills": ["python"], "exclude_unpaid": true}}
+{"query": "python backend internship", "filters": {"seniority": "intern", "skills": ["python"]}}
+{"query": "SDE intern in Gurugram", "filters": {"location": "Gurugram", "seniority": "intern"}}
+{"query": "LLM agent engineer remote", "filters": {"remote": true, "skills": ["llm"]}}
+{"query": "machine learning internship with embeddings and RAG", "filters": {"seniority": "intern", "skills": ["embeddings", "rag"]}}
+{"query": "junior data analyst SQL Mumbai", "filters": {"location": "Mumbai", "seniority": "junior", "skills": ["sql"]}}
+{"query": "senior backend engineer Go Kafka", "filters": {"seniority": "senior", "skills": ["go", "kafka"]}}
+{"query": "new grad software engineer Bangalore", "filters": {"location": "Bangalore", "seniority": "junior"}}
+{"query": "full stack internship React Node remote India", "filters": {"remote": true, "seniority": "intern", "skills": ["react", "node.js"]}}
+{"query": "search and ranking engineer Elasticsearch", "filters": {"skills": ["elasticsearch"]}}
+{"query": "devops kubernetes terraform", "filters": {"skills": ["kubernetes", "terraform"]}}
+{"query": "android developer kotlin Bangalore", "filters": {"location": "Bangalore", "skills": ["kotlin"]}}
+{"query": "data engineer spark airflow", "filters": {"skills": ["spark", "airflow"]}}
+{"query": "prompt engineering intern structured outputs", "filters": {"seniority": "intern", "skills": ["llm"]}}
+{"query": "remote python fastapi jobs paying at least 50000 usd", "filters": {"remote": true, "skills": ["python", "fastapi"], "min_salary_usd": 50000}}
+{"query": "paid internship AWS SQL Java", "filters": {"seniority": "intern", "skills": ["aws", "sql", "java"], "exclude_unpaid": true}}
+{"query": "frontend typescript react remote", "filters": {"remote": true, "skills": ["typescript", "react"]}}
+{"query": "security engineer python scripting", "filters": {"skills": ["python"]}}
+{"query": "payments backend java spring", "filters": {"skills": ["java"]}}
+{"query": "product design figma remote", "filters": {"remote": true, "skills": ["figma"]}}

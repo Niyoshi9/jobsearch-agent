@@ -1,0 +1,15 @@
+# fly launch --no-deploy; fly secrets set DATABASE_URL=... ANTHROPIC_API_KEY=... ADMIN_TOKEN=...
+# Use a managed Postgres with pgvector (Neon / Supabase). Run the worker with: fly machine run . --schedule daily python -m app.ingest.pipeline
+app = "jobsearch-agent"
+primary_region = "bom"
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  [[http_service.checks]]
+    path = "/health"
+    interval = "30s"
+    timeout = "5s"
+[[vm]]
+  memory = "1gb"

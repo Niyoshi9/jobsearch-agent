@@ -1,0 +1,27 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment: {POSTGRES_PASSWORD: postgres, POSTGRES_DB: jobs}
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U postgres -d jobs"], interval: 5s, retries: 10}
+  api:
+    build: .
+    env_file: .env
+    environment: {DATABASE_URL: "postgresql://postgres:postgres@db:5432/jobs"}
+    ports: ["8000:8000"]
+    depends_on: {db: {condition: service_healthy}}
+  worker:            # scheduled ingestion: every 6 hours
+    build: .
+    env_file: .env
+    environment: {DATABASE_URL: "postgresql://postgres:postgres@db:5432/jobs"}
+    command: python -m app.ingest.pipeline --every 21600
+    depends_on: {db: {condition: service_healthy}}
+  ui:
+    build: .
+    command: sh -c "pip install -q -r requirements-ui.txt && streamlit run ui/app.py --server.port 8501 --server.address 0.0.0.0"
+    environment: {API_URL: "http://api:8000"}
+    ports: ["8501:8501"]
+    depends_on: [api]
+volumes:
+  pgdata:

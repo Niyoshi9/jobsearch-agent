@@ -12,6 +12,11 @@ preferences across sessions, and explains why each job fits (grounded only in th
   Ashby)                                                 └──────── Claude tool-using agent ◄─── FastAPI ◄── Streamlit UI
 ```
 
+## Status
+Schema, ingestion logic, hybrid retrieval, API and unit/integration tests are tested against Postgres 16 + pgvector
+(see `tests/`). The Claude-powered parts (agent loop, reranker, LLM-judge evals) and the live job-board adapters
+require an `ANTHROPIC_API_KEY` and network access. Not yet deployed.
+
 ## Quickstart (Docker)
 ```bash
 cp .env.example .env            # add ANTHROPIC_API_KEY
@@ -48,21 +53,16 @@ EMBEDDING_BACKEND=hash pytest    # offline embeddings for CI (not semantic!)
 ```bash
 python -m app.ingest.pipeline                 # or scripts.seed_demo, then SNAPSHOT the DB (pg_dump)
 python -m evals.build_golden_set              # pools candidates from all modes, LLM-grades them -> golden_set.jsonl
-#  >>> review/edit golden_set.jsonl by hand, and grow evals/queries.jsonl from 20 to 50-100 queries <<<
+#  review/edit golden_set.jsonl by hand, and grow evals/queries.jsonl beyond the 20 starter queries
 python -m evals.run_retrieval_eval            # keyword vs vector vs hybrid vs hybrid+rerank
 python -m evals.run_agent_eval                # tool-call accuracy + groundedness
 ```
-Paste your numbers here after running (don't ship made-up ones):
+The evaluation harness is included and reports nDCG@10, Recall@10 and MRR for keyword-only, embedding-only, hybrid (RRF)
+and hybrid + LLM rerank, plus tool-call accuracy and LLM-judge groundedness. Results are written to
+`evals/results_retrieval.md` and `evals/results_agent.md`.
 
-| Method | nDCG@10 | Recall@10 | MRR |
-|---|---|---|---|
-| keyword | _run it_ | | |
-| vector | | | |
-| hybrid (RRF) | | | |
-| hybrid + rerank | | | |
-
-Caveats worth stating honestly: pooled LLM labels are a bootstrap and favour the pooled systems slightly; the live
-index drifts, so evaluate against a pinned snapshot.
+Caveats: pooled LLM labels are a bootstrap and favour the pooled systems slightly; the live index drifts, so
+evaluate against a pinned snapshot.
 
 ## Design decisions / trade-offs
 - **pgvector over a dedicated vector DB:** one system, transactional with the filters/joins I need, plenty fast for
